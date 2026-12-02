@@ -1,56 +1,65 @@
 # 27 GHz RF Front-End Design Space
 
-Simulation-based design-space generation for 27 GHz SiGe RF front-end amplifier topologies using the **IHP SG13G2 130 nm SiGe BiCMOS Open PDK**.
+Simulation-based design-space generation and AI-assisted design exploration for 27 GHz SiGe RF front-end amplifiers using the **IHP SG13G2 130 nm SiGe BiCMOS Open PDK**.
 
 **Research context:** Mentored research with **Sultan Muhammad Ikram, RF/mmWave MMIC Designer, Neural Semiconductor Limited**.  
 **Research profile:** [RF/mmWave academic website](https://aryanaditta.github.io/rfic-academic/)
 
-This repository documents the public-facing engineering workflow, selected circuit schematics, analysis setups and project methodology. The underlying parameter-performance dataset is being developed separately and **is not publicly distributed**.
+This repository documents the public-facing engineering workflow, circuit schematics, analysis setups and methodology. The parameter-performance datasets, trained models and the generation/verification code are **private and not distributed** (see [Data availability](#data-availability)).
 
 ## Project scope
 
-The project studies four RF amplifier families within one consistent simulation and data-generation framework:
+Four RF amplifier families are studied within one consistent simulation, verification and data-generation framework:
 
 | Circuit family | RF role | Status |
 |---|---|---|
-| [Common-Emitter PA](circuits/ce_pa/) | Transmitter / power amplifier | Active dataset generation |
-| [Cascode PA](circuits/cascode_pa/) | Transmitter / power amplifier | Initial baseline batch completed |
-| [Common-Emitter LNA](circuits/ce_lna/) | Receiver / low-noise amplifier | Baseline small- and large-signal characterization documented |
-| [Cascode LNA](circuits/cascode_lna/) | Receiver / low-noise amplifier | Planned extension |
+| [Common-Emitter PA](circuits/ce_pa/) | Transmitter / power amplifier | Design space generated and verified |
+| [Cascode PA](circuits/cascode_pa/) | Transmitter / power amplifier | Design space generated and verified |
+| [Common-Emitter LNA](circuits/ce_lna/) | Receiver / low-noise amplifier | Design space generated and verified |
+| [Cascode LNA](circuits/cascode_lna/) | Receiver / low-noise amplifier | Design space generated and verified |
 
-The central idea is to vary physically meaningful circuit parameters—bias conditions, device sizing, RF choke values and matching-network components—then characterize each valid configuration through RF simulation and post-processing. These validated design-response pairs form a private structured dataset for later analysis and design-space exploration.
+For each topology, physically meaningful parameters (bias voltages, HBT multipliers, emitter degeneration inductance, RF choke, supply voltage) are varied, the matching networks are tuned for every design point without changing the topology, and each configuration is characterized with small-signal, noise, stability, process-corner and harmonic-balance simulation. Only designs that pass explicit engineering checks become dataset rows.
+
+## Highlights
+
+- **Scale:** about 1,100 verified designs per passive-component model (ideal and PDK-based), across all four topologies, starting from a set of hand-designed reference circuits.
+- **Two passive models:** ideal L/C (as in the Qucs-S reference schematics) and a PDK-based model (MIM capacitors from the PDK, lossy spiral-inductor model, process corners), so the impact of realistic passives can be studied on the same design points.
+- **Verified in the design tool itself:** a curated reference subset of 160 designs (40 per topology), plus several hundred more, was re-simulated **inside Qucs-S** (ngspice + Xyce) from the original schematics; small-signal results agree with the scripted flow to numerical precision.
+- **Manufacturable design rules:** every inductor ≥ 35 pH and every matching capacitor ≥ 35 fF, enforced in tuning and applied retroactively to the whole design space.
+- **AI design assistant:** surrogate models trained on the verified data predict performance instantly, search hundreds of thousands of candidate designs against a specification, and hand the best candidates back to the simulators for verification (simulation-in-the-loop).
 
 ## Technology and workflow
 
-- **Technology:** IHP SG13G2 130 nm SiGe BiCMOS Open PDK
-- **Design frequency:** 27 GHz
+- **Technology:** IHP SG13G2 130 nm SiGe BiCMOS Open PDK (HBT models with typical / best / worst process corners)
+- **Design frequency:** 27 GHz (5G n258 band, 24.25–27.5 GHz, used for in-band metrics)
 - **Schematic environment:** Qucs-S
 - **Small-signal / noise simulation:** ngspice
 - **Large-signal / harmonic-balance simulation:** Xyce
-- **Post-processing:** Python
-- **Current focus:** repeatable circuit characterization and dataset generation
+- **Automation, post-processing and machine learning:** Python
 
-```text
-Design parameters
-      ↓
-DC operating-point verification
-      ↓
-Small-signal / noise / stability analysis
-      ↓
-Matching-network verification
-      ↓
-Large-signal harmonic-balance analysis
-      ↓
-Python post-processing
-      ↓
-Validated private dataset row
+```mermaid
+flowchart TD
+    A[Design-space sampling<br/>bias, multipliers, Lg, choke, VDD] --> B[Matching-network tuning<br/>fixed L-section topology, L ≥ 35 pH, C ≥ 35 fF]
+    B --> C[Small-signal + noise<br/>ngspice, 0.5–40 GHz]
+    C --> D[Stability<br/>k, μ at 27 GHz and 0.1–100 GHz]
+    D --> E[Process corners<br/>typ / bcs / wcs]
+    E --> F[Harmonic-balance drive sweep<br/>Xyce, 27 GHz source]
+    F --> G[Fourier-domain power extraction<br/>OP1dB, PAE, Pout]
+    G --> H{Acceptance checks}
+    H -- pass --> I[Private dataset row]
+    H -- fail --> J[Rejected, with reason]
+    I --> K[Re-simulation inside Qucs-S<br/>reference subset]
+    I --> L[Surrogate models + inverse design]
+    L --> B
 ```
+
+Methodology details: **[docs/METHODOLOGY.md](docs/METHODOLOGY.md)** · Design rules: **[docs/DESIGN_RULES.md](docs/DESIGN_RULES.md)** · Qucs-S verification: **[docs/QUCS_S_VERIFICATION.md](docs/QUCS_S_VERIFICATION.md)** · AI design assistant: **[docs/AI_DESIGN_ASSISTANT.md](docs/AI_DESIGN_ASSISTANT.md)**
 
 ## Power-amplifier branches
 
 ### Common-Emitter PA
 
-Single-HBT common-emitter architecture with parameterized bias, device multiplier, RF choke and input/output matching networks.
+Single-HBT common-emitter architecture with parameterized bias, device multiplier, RF choke, supply and input/output matching networks.
 
 ![Common-Emitter PA topology](circuits/ce_pa/figures/Common%20Emitter%20Skeleton.png)
 
@@ -58,7 +67,7 @@ Detailed schematic and analysis views: **[CE PA documentation](circuits/ce_pa/)*
 
 ### Cascode PA
 
-Stacked common-emitter/common-base SiGe HBT architecture with independent device sizing and bias exploration, together with RF-choke and matching-network variation.
+Stacked common-emitter/common-base SiGe HBT architecture with independent device sizing and bias for both transistors, together with RF-choke, supply and matching-network variation.
 
 ![Cascode PA topology](circuits/cascode_pa/figures/Cascode%20PA%20Skeleton.png)
 
@@ -68,7 +77,7 @@ Detailed schematic and analysis views: **[Cascode PA documentation](circuits/cas
 
 ### Common-Emitter LNA
 
-The CE LNA branch now includes a documented 27 GHz baseline schematic, small-signal validation and large-signal characterization.
+Common-emitter LNA with inductive emitter degeneration, collector RF choke and input/output matching.
 
 ![Common-Emitter LNA topology](circuits/ce_lna/figures/CE_LNA_Schematic.png)
 
@@ -76,7 +85,11 @@ Detailed schematic and analysis views: **[CE LNA documentation](circuits/ce_lna/
 
 ### Cascode LNA
 
-The cascode LNA branch remains a planned extension and will be added as its circuit design and validation work is completed.
+Cascode LNA with emitter degeneration on the common-emitter device, separate bias for both HBTs, RF choke and input/output matching.
+
+![Cascode LNA topology](circuits/cascode_lna/figures/Cascode_LNA_Schematic.png)
+
+Detailed schematic and analysis views: **[Cascode LNA documentation](circuits/cascode_lna/)**
 
 ## Repository structure
 
@@ -86,29 +99,34 @@ The cascode LNA branch remains a planned extension and will be added as its circ
 │   ├── ce_pa/          # CE PA documentation and figures
 │   ├── cascode_pa/     # Cascode PA documentation and figures
 │   ├── ce_lna/         # CE LNA documentation and figures
-│   └── cascode_lna/    # Planned extension
+│   └── cascode_lna/    # Cascode LNA documentation and figures
 ├── data/
-│   └── README.md       # Private-dataset policy and schema notes
-├── scripts/
-│   └── README.md       # Post-processing / analysis-code organization
+│   └── README.md       # Private-dataset policy and dataset description
 ├── docs/
-│   └── README.md       # Project-level documentation
+│   ├── METHODOLOGY.md          # Sampling, matching, characterization, acceptance
+│   ├── DESIGN_RULES.md         # 35 pH / 35 fF minimum-value rules
+│   ├── QUCS_S_VERIFICATION.md  # Re-simulation inside Qucs-S, tool notes
+│   ├── AI_DESIGN_ASSISTANT.md  # Surrogate models, inverse design, verification loop
+│   ├── DATA_SCHEMA.md          # Inputs and outputs of a dataset row
+│   └── PROJECT_WORKFLOW.md     # Step-by-step characterization loop
+├── scripts/
+│   └── README.md       # Code availability
 └── README.md
 ```
 
 ## Data availability
 
-The numerical design-space dataset is **private research data** and is not included in this public repository. Public materials are limited to selected schematics, analysis setups, methodology descriptions and code/documentation that can be shared without exposing the underlying dataset.
+The numerical design-space datasets, the trained surrogate models and the generation / verification / AI code are **private research assets** and are not included in this repository. Public material is limited to schematics, analysis setups, methodology descriptions and aggregate information about the size and verification of the work. Access for collaboration or review can be discussed on request.
 
 ## Research direction
 
-The immediate objective is systematic and reproducible RF circuit dataset generation rather than optimization of a single design point. As the dataset matures, it can support comparative topology analysis, surrogate modeling and future ML-assisted RFIC design exploration.
+The work moves from systematic, reproducible RF circuit dataset generation to data-driven design: comparing topologies and passive-component models, quantifying process-corner sensitivity, and using surrogate models to propose designs that are always confirmed by circuit simulation.
 
 This project complements my separate 28 GHz SiGe PA thesis work, which progresses from schematic RF design toward process-aware, EM-aware and full-custom physical realization.
 
 ## Note
 
-All material currently shown here is **simulation-based**. Nothing in this repository should be interpreted as fabricated- or measured-silicon performance unless explicitly stated otherwise.
+All material shown here is **simulation-based** (schematic level, no layout parasitics or EM models). Nothing in this repository should be interpreted as fabricated- or measured-silicon performance unless explicitly stated otherwise.
 
 ## Author
 

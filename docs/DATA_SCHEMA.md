@@ -1,24 +1,25 @@
-# Dataset Schema Principles
+# Dataset Schema
 
-This project treats circuit parameters as model/design inputs and simulated RF performance as outputs.
+Each dataset row is one circuit configuration and its validated simulated response. The schema is described here; the data itself is private.
 
-## Typical input variables
+## Inputs (design variables)
 
-- bias voltage(s)
-- HBT multiplier / effective device sizing
+- supply voltage
+- bias voltage(s) of the common-emitter (and common-base) device
+- HBT multiplier(s) / device sizing
+- emitter degeneration inductance (LNAs)
 - RF choke inductance
-- input matching inductance/capacitance
-- output matching inductance/capacitance
-- emitter degeneration inductance for relevant LNA topologies
+- input matching inductance and capacitance
+- output matching inductance and capacitance
+- passive-component model (ideal or PDK-based)
 
-## Typical response variables
+## Outputs (simulated responses)
 
-Depending on topology and simulation stage:
+- **At 27 GHz, typical corner:** forward gain, NF, NFmin, input/output return loss, Rollet k and μ, DC collector current
+- **Bandwidth and in-band (24.25–27.5 GHz):** 3 dB gain bandwidth, return-loss bandwidth, minimum in-band gain, gain flatness, maximum in-band NF
+- **Stability:** minimum k and μ over a wide band
+- **Process corners:** gain and NF in the best- and worst-case corners, worst-corner gain and NF
+- **Large signal (27 GHz source):** output and input P1dB, maximum output power, maximum PAE, small-signal DC power, number of converged drive steps
+- **Provenance:** reference design or generated, design-rule corrections applied, whether the design was verified inside Qucs-S
 
-- forward gain
-- input/output matching quantities
-- stability quantities
-- noise figure and minimum noise figure
-- output 1-dB compression point
-
-Column names, units and extraction definitions should be frozen before a dataset version is published. Raw simulator quantities and intermediate files should not be treated as canonical labels until their extraction has been validated.
+Column names, units and extraction definitions are fixed per dataset version.

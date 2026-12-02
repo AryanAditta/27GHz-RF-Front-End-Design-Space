@@ -37,6 +37,10 @@ The power sweep tracks output power versus input power and identifies the simula
 
 PAE is evaluated across the same large-signal sweep to document the efficiency trend as the amplifier moves from small-signal operation toward compression.
 
+## Current status
+
+The CE LNA design space has been generated with both the ideal and the PDK-based passive models (varying bias, device multiplier, emitter degeneration, RF choke and supply, with matching tuned per design point under the 35 pH / 35 fF design rules), and a reference subset has been re-simulated inside Qucs-S. The figures above show an early baseline design.
+
 ## Characterization focus
 
 The CE LNA branch is intended for systematic design-space generation rather than presentation of a single optimized point. The public repository therefore shows selected validation views, while the numerical parameter-performance dataset remains private.

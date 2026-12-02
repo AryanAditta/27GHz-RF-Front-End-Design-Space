@@ -1,3 +1,5 @@
 # CE LNA Dataset
 
-Curated common-emitter LNA design-response records will be stored here after the current validation and dataset-generation stage is completed.
+Private. The CE LNA design-space dataset (both passive-component models) is not released in this repository.
+
+Inputs and outputs of each row are described in [docs/DATA_SCHEMA.md](../../docs/DATA_SCHEMA.md); dataset policy and aggregate scale in [data/README.md](../README.md).

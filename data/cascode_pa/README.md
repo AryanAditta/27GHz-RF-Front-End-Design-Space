@@ -1,5 +1,5 @@
 # Cascode PA Dataset
 
-Curated cascode-PA design-response records belong here.
+Private. The Cascode PA design-space dataset (both passive-component models) is not released in this repository.
 
-The parameter schema includes independent bias/device settings for the lower common-emitter and upper common-base HBTs, RF choke and input/output matching components.
+Inputs and outputs of each row are described in [docs/DATA_SCHEMA.md](../../docs/DATA_SCHEMA.md); dataset policy and aggregate scale in [data/README.md](../README.md).

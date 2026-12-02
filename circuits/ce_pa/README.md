@@ -6,7 +6,7 @@ This branch is used for systematic circuit-level design-space generation rather 
 
 ## Design variables
 
-The design space varies the HBT bias condition, device multiplier, collector RF choke and input/output matching-network components while retaining the common-emitter topology.
+The design space varies the HBT bias condition, device multiplier, collector RF choke and supply voltage; the input/output matching-network values are tuned for each design point while retaining the common-emitter topology (all inductors ≥ 35 pH, matching capacitors ≥ 35 fF).
 
 ## Characterization workflow
 
@@ -31,9 +31,11 @@ The small-signal environment is used for RF gain, S-parameter, matching, noise a
 
 ## Large-signal analysis setup
 
-The large-signal testbench drives the PA through harmonic-balance simulation. Fundamental voltage/current quantities are subsequently processed in Python for power and compression extraction.
+The large-signal testbench is shared by all four amplifiers: a Norton RF source at 27 GHz (current source with 50 Ω), current/voltage probes at the input, output and supply, the amplifier as a subcircuit and a 50 Ω load, driven by a harmonic-balance simulation with a parameter sweep of the drive level. The [Cascode PA page](../cascode_pa/) shows this testbench. For the CE PA the subcircuit is the common-emitter skeleton above. Fundamental and DC voltage/current quantities are processed in Python for input/output power, PAE and output P1dB.
 
-![Common-Emitter PA large-signal analysis](figures/CE%20Large%20Signal%20Analysis.png)
+## Current status
+
+The CE PA design space has been generated with both the ideal and the PDK-based passive models, and a reference subset has been re-simulated inside Qucs-S. See [docs/METHODOLOGY.md](../../docs/METHODOLOGY.md).
 
 ## Data policy
 

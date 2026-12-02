@@ -1,19 +1,21 @@
 # Dataset Status
 
-A structured RF design-space dataset is being generated for the circuit families documented in this repository.
+Structured RF design-space datasets have been generated for all four circuit families documented in this repository.
 
 Each sample represents one circuit configuration and its validated simulation response:
 
 ```text
-circuit parameters -> simulation / post-processing -> RF performance labels -> dataset row
+circuit parameters -> tuned matching -> simulation / post-processing -> acceptance checks -> dataset row
 ```
 
-The dataset includes topology-specific design variables and RF performance metrics derived from the validated simulation workflow.
+## Scale (aggregate only)
+
+- About 1,100 verified designs with the ideal passive model and about 1,100 with the PDK-based passive model, across the four topologies; most design points exist in both versions.
+- A curated reference subset of 160 designs (40 per topology, including the hand-designed reference circuits) verified inside Qucs-S, plus several hundred further designs verified in Qucs-S.
+- All designs satisfy the minimum-value design rules (L ≥ 35 pH, C ≥ 35 fF).
+
+The schema is described in [docs/DATA_SCHEMA.md](../docs/DATA_SCHEMA.md).
 
 ## Availability
 
-The underlying dataset is **private and is not released in this public repository**.
-
-This directory is retained only to document the dataset-generation component of the project and its relationship to the public circuit/workflow material.
-
-Public repository content may include selected schematics, figures, methodology notes and non-sensitive post-processing code, but not the raw or curated design tables.
+The datasets are **private and are not released in this public repository**, nor are the trained models or the generation code. This directory only documents the dataset component of the project. Access for collaboration or review can be discussed on request.

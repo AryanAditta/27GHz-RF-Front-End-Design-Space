@@ -6,7 +6,7 @@ This branch extends the PA design space beyond the single-transistor common-emit
 
 ## Design variables
 
-The design space includes lower- and upper-device bias settings, separate transistor multipliers, collector RF choke and input/output matching-network component values.
+The design space includes lower- and upper-device bias settings, separate transistor multipliers, collector RF choke and supply voltage; the input/output matching-network values are tuned for each design point (all inductors ≥ 35 pH, matching capacitors ≥ 35 fF).
 
 ## Characterization workflow
 
@@ -31,13 +31,13 @@ The small-signal testbench is used for gain, S-parameter, matching, noise and st
 
 ## Large-signal analysis setup
 
-The large-signal testbench supports harmonic-balance drive sweeps and subsequent Python-based power/compression extraction.
+The large-signal testbench (shared by all four amplifiers) supports harmonic-balance drive sweeps at 27 GHz and subsequent Python-based power/compression extraction.
 
 ![Cascode PA large-signal analysis](figures/Large%20Signal%20Analysis.png)
 
 ## Current status
 
-An initial baseline batch of parameterized cascode-PA designs has been completed and is being used as part of the wider RF front-end design-space study.
+The cascode-PA design space has been generated with both the ideal and the PDK-based passive models, including process corners and wide-band stability checks, and a reference subset has been re-simulated inside Qucs-S. With ideal passives, many cascode PAs are only marginally stable above the design frequency; realistic (lossy) passives remove this, which is one of the motivations for the PDK-based model. See [docs/METHODOLOGY.md](../../docs/METHODOLOGY.md).
 
 ## Data policy
 
