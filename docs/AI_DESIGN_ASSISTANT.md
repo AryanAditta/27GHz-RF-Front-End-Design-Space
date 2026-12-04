@@ -7,7 +7,7 @@ A local, interactive design tool built on the verified design space. It turns a 
 ```mermaid
 flowchart LR
     S[Specification<br/>e.g. gain ≥ x, NF ≤ y, OP1dB ≥ z,<br/>worst-corner limits, bandwidth] --> P[Surrogate models<br/>instant predictions + uncertainty]
-    P --> Q[Inverse design<br/>search of ~10^5 candidates,<br/>probability of meeting every constraint]
+    P --> Q[Inverse design<br/>search of up to 400,000 candidates,<br/>probability of meeting every constraint]
     Q --> T[Matching tuned exactly<br/>fixed topology, design rules]
     T --> V[Full verification<br/>ngspice + corners + stability + Xyce HB]
     V --> R[Verified designs, report,<br/>Qucs-S project export, datasheet]
@@ -29,4 +29,4 @@ A local web interface provides: the live circuit schematic of each design; desig
 
 ## Accuracy (aggregate)
 
-Cross-validated prediction accuracy on held-out designs is R² ≈ 0.99–1.00 for gain, 0.95–1.00 for noise figure and 0.96–0.99 for OP1dB, depending on topology and passive model. In specification tests across all four topologies and both passive models, the proposed designs met the specification in full simulation, with prediction errors typically below 0.1 dB for gain and NF.
+Cross-validated prediction accuracy on held-out designs is R² ≈ 0.99–1.00 for gain, 0.95–1.00 for noise figure and 0.96–0.99 for OP1dB, depending on topology and passive model. The reported cross-validated R² reaches 0.999 (the ranges above are rounded). Across the 24 evaluated specification proposals, 24/24 met their specifications in full circuit simulation, with prediction errors typically below 0.1 dB for gain and NF. These are evaluated cases, not a guarantee of feasibility for arbitrary specifications.

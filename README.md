@@ -3,7 +3,7 @@
 Simulation-based design-space generation and AI-assisted design exploration for 27 GHz SiGe RF front-end amplifiers using the **IHP SG13G2 130 nm SiGe BiCMOS Open PDK**.
 
 **Research context:** Mentored research with **Sultan Muhammad Ikram, RF/mmWave MMIC Designer, Neural Semiconductor Limited**.  
-**Research profile:** [RF/mmWave academic website](https://aryanaditta.github.io/rfic-academic/)
+**Research profile:** [Academic website — 27 GHz research](https://aryanaditta.github.io/academic/research.html#rf27) · [CV](https://aryanaditta.github.io/academic/Arian_Rahman_Aditta_CV.pdf)
 
 This repository documents the public-facing engineering workflow, circuit schematics, analysis setups and methodology. The parameter-performance datasets, trained models and the generation/verification code are **private and not distributed** (see [Data availability](#data-availability)).
 
@@ -22,11 +22,11 @@ For each topology, physically meaningful parameters (bias voltages, HBT multipli
 
 ## Highlights
 
-- **Scale:** about 1,100 verified designs per passive-component model (ideal and PDK-based), across all four topologies, starting from a set of hand-designed reference circuits.
+- **Scale:** approximately 2,200 simulation-verified design records across the ideal and PDK-based passive models (about 1,100 per model), covering all four topologies and seeded by 57 hand-designed reference circuits.
 - **Two passive models:** ideal L/C (as in the Qucs-S reference schematics) and a PDK-based model (MIM capacitors from the PDK, lossy spiral-inductor model, process corners), so the impact of realistic passives can be studied on the same design points.
-- **Verified in the design tool itself:** a curated reference subset of 160 designs (40 per topology), plus several hundred more, was re-simulated **inside Qucs-S** (ngspice + Xyce) from the original schematics; small-signal results agree with the scripted flow to numerical precision.
-- **Manufacturable design rules:** every inductor ≥ 35 pH and every matching capacitor ≥ 35 fF, enforced in tuning and applied retroactively to the whole design space.
-- **AI design assistant:** surrogate models trained on the verified data predict performance instantly, search hundreds of thousands of candidate designs against a specification, and hand the best candidates back to the simulators for verification (simulation-in-the-loop).
+- **Verified in the design tool itself:** 500+ designs, including a curated reference subset of 160 (40 per topology), were re-simulated **inside Qucs-S** (ngspice + Xyce) from the original schematics; small-signal results agree with the scripted flow to numerical precision.
+- **Minimum passive-value constraints:** every inductor ≥ 35 pH and every matching capacitor ≥ 35 fF, enforced in tuning and applied retroactively to the whole design space.
+- **AI design assistant:** GP/ensemble surrogates (cross-validated R² up to 0.999) and active learning support inverse design search of up to 400,000 candidates per specification. All 24 evaluated proposals met their specifications in full circuit simulation. These aggregate results describe the reported evaluation, not a guarantee for arbitrary specifications.
 
 ## Technology and workflow
 
@@ -122,7 +122,7 @@ The numerical design-space datasets, the trained surrogate models and the genera
 
 The work moves from systematic, reproducible RF circuit dataset generation to data-driven design: comparing topologies and passive-component models, quantifying process-corner sensitivity, and using surrogate models to propose designs that are always confirmed by circuit simulation.
 
-This project complements my separate 28 GHz SiGe PA thesis work, which progresses from schematic RF design toward process-aware, EM-aware and full-custom physical realization.
+This project complements my separate 28 GHz SiGe PA thesis and continuing research, which includes full-chip layout, physical verification, post-layout EM-aware simulation and uncertainty-aware optimization. See the [current thesis research](https://aryanaditta.github.io/academic/research.html#pa28) for the corrected thesis-stage checkpoint and continuing-research results.
 
 ## Note
 
@@ -134,4 +134,4 @@ All material shown here is **simulation-based** (schematic level, no layout para
 B.Sc. Engineering in Electronics and Communication Engineering, KUET  
 Research interests: RF/mmWave IC design, analog/RF IC design, RFIC design automation, SiGe BiCMOS front-end circuits and ML-assisted hardware design
 
-[RF/mmWave Research Website](https://aryanaditta.github.io/rfic-academic/) · [RFIC CV](https://aryanaditta.github.io/rfic-academic/Arian_Rahman_Aditta_RFIC_CV.pdf) · [Google Scholar](https://scholar.google.com/citations?user=Id4ByyUAAAAJ&hl=en)
+[Academic Website](https://aryanaditta.github.io/academic/) · [CV](https://aryanaditta.github.io/academic/Arian_Rahman_Aditta_CV.pdf) · [Google Scholar](https://scholar.google.com/citations?user=Id4ByyUAAAAJ&hl=en)
