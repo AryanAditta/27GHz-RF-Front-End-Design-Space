@@ -30,6 +30,8 @@ For each topology, physically meaningful parameters (bias voltages, HBT multipli
 
 ## Technology and workflow
 
+[![27 GHz SiGe PA/LNA design-space generation and AI design assistant workflow](https://raw.githubusercontent.com/AryanAditta/AryanAditta.github.io/main/assets/research/rf27-workflow.webp)](https://raw.githubusercontent.com/AryanAditta/AryanAditta.github.io/main/assets/research/rf27-workflow.webp)
+
 - **Technology:** IHP SG13G2 130 nm SiGe BiCMOS Open PDK (HBT models with typical / best / worst process corners)
 - **Design frequency:** 27 GHz (5G n258 band, 24.25–27.5 GHz, used for in-band metrics)
 - **Schematic environment:** Qucs-S
